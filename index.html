@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hindi Voice Loop</title>
+</head>
+<body style="display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
+    <h1>🔊 Playing Audio...</h1>
+
+    <script>
+        const textToSpeak = "आपकी बीवी पागल हो चुकी है";
+
+        function speak() {
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            utterance.lang = "hi-IN";
+            utterance.rate = 1;
+            utterance.pitch = 1;
+
+            utterance.onend = function() {
+                speak(); // Loop again after finishing
+            };
+
+            speechSynthesis.speak(utterance);
+        }
+
+        // Start speaking after page loads
+        window.onload = function() {
+            speak();
+        };
+    </script>
+</body>
+</html>
